@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prescription Scanner - NeuraCare</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <i class="fas fa-brain"></i>
+                <span>NeuraCare</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html"><i class="fas fa-home"></i> Dashboard</a></li>
+                <li><a href="symptom-checker.html"><i class="fas fa-stethoscope"></i> Symptoms</a></li>
+                <li><a href="chatbot.html"><i class="fas fa-comments"></i> Chatbot</a></li>
+                <li><a href="prescription.html" class="active"><i class="fas fa-prescription"></i> Prescriptions</a></li>
+                <li><a href="diet.html"><i class="fas fa-utensils"></i> Diet</a></li>
+                <li><a href="food-recognition.html"><i class="fas fa-camera"></i> Food Scan</a></li>
+                <li><a href="challenges.html"><i class="fas fa-trophy"></i> Challenges</a></li>
+            </ul>
+            <button class="nav-toggle">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <div class="page-header">
+            <h1><i class="fas fa-prescription"></i> AI Prescription Scanner</h1>
+            <p>Upload prescription images and digitize medication information</p>
+        </div>
+
+        <div class="prescription-layout">
+            <!-- Upload Section -->
+            <div class="upload-section">
+                <div class="card">
+                    <h2>Upload Prescription</h2>
+                    <form id="prescriptionForm">
+                        <div class="upload-area" id="uploadArea">
+                            <i class="fas fa-cloud-upload-alt"></i>
+                            <p>Drag & drop prescription image here</p>
+                            <p class="upload-hint">or click to browse</p>
+                            <input type="file" id="prescriptionFile" accept="image/*" hidden>
+                        </div>
+                        <div id="imagePreview" style="display: none;">
+                            <img id="previewImage" alt="Prescription preview">
+                            <button type="button" id="removeImage" class="btn btn-secondary btn-sm">
+                                <i class="fas fa-times"></i> Remove
+                            </button>
+                        </div>
+                        <button type="submit" id="scanButton" class="btn btn-primary" disabled>
+                            <i class="fas fa-search"></i> Scan Prescription
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Scan Results -->
+                <div class="card" id="scanResults" style="display: none;">
+                    <h2>Extracted Information</h2>
+                    <div id="extractedData"></div>
+                </div>
+            </div>
+
+            <!-- Prescriptions List -->
+            <div class="prescriptions-list-section">
+                <div class="card">
+                    <h2>My Prescriptions</h2>
+                    <div id="prescriptionsList">
+                        <p class="empty-state">No prescriptions yet. Upload one to get started!</p>
+                    </div>
+                </div>
+
+                <!-- Medication Reminders -->
+                <div class="card">
+                    <h2>Medication Reminders</h2>
+                    <div id="remindersList">
+                        <p class="empty-state">Set reminders for your medications</p>
+                    </div>
+                    <button id="addReminder" class="btn btn-secondary btn-sm">
+                        <i class="fas fa-plus"></i> Add Reminder
+                    </button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Reminder Modal -->
+    <div id="reminderModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Set Medication Reminder</h2>
+            <form id="reminderForm">
+                <div class="form-group">
+                    <label for="medicationName">Medication Name:</label>
+                    <input type="text" id="medicationName" required>
+                </div>
+                <div class="form-group">
+                    <label for="reminderTimes">Reminder Times:</label>
+                    <input type="text" id="reminderTimes" placeholder="e.g., 8:00 AM, 2:00 PM, 8:00 PM" required>
+                </div>
+                <div class="form-group">
+                    <label for="startDate">Start Date:</label>
+                    <input type="date" id="startDate" required>
+                </div>
+                <button type="submit" class="btn btn-primary">Save Reminder</button>
+            </form>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <p>&copy; 2025 NeuraCare. AI-powered health for everyone.</p>
+    </footer>
+
+    <script src="js/check-auth.js"></script>
+    <script src="js/prescription.js"></script>
+</body>
+</html>

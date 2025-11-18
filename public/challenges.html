@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Health Challenges - NeuraCare</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <i class="fas fa-brain"></i>
+                <span>NeuraCare</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html"><i class="fas fa-home"></i> Dashboard</a></li>
+                <li><a href="symptom-checker.html"><i class="fas fa-stethoscope"></i> Symptoms</a></li>
+                <li><a href="chatbot.html"><i class="fas fa-comments"></i> Chatbot</a></li>
+                <li><a href="prescription.html"><i class="fas fa-prescription"></i> Prescriptions</a></li>
+                <li><a href="diet.html"><i class="fas fa-utensils"></i> Diet</a></li>
+                <li><a href="food-recognition.html"><i class="fas fa-camera"></i> Food Scan</a></li>
+                <li><a href="challenges.html" class="active"><i class="fas fa-trophy"></i> Challenges</a></li>
+            </ul>
+            <button class="nav-toggle">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <div class="page-header">
+            <h1><i class="fas fa-trophy"></i> Gamified Health Challenges</h1>
+            <p>Complete challenges, earn badges, and level up your health!</p>
+        </div>
+
+        <!-- User Stats -->
+        <div class="stats-overview">
+            <div class="stat-box">
+                <i class="fas fa-star"></i>
+                <h3 id="totalPoints">0</h3>
+                <p>Total Points</p>
+            </div>
+            <div class="stat-box">
+                <i class="fas fa-medal"></i>
+                <h3 id="totalBadges">0</h3>
+                <p>Badges Earned</p>
+            </div>
+            <div class="stat-box">
+                <i class="fas fa-fire"></i>
+                <h3 id="longestStreak">0</h3>
+                <p>Day Streak</p>
+            </div>
+            <div class="stat-box">
+                <i class="fas fa-check-circle"></i>
+                <h3 id="completedChallenges">0</h3>
+                <p>Completed</p>
+            </div>
+        </div>
+
+        <!-- Create Challenge -->
+        <div class="create-challenge-section">
+            <div class="card">
+                <h2>Create New Challenge</h2>
+                <form id="createChallengeForm">
+                    <div class="form-group">
+                        <label for="challengeType">Challenge Type:</label>
+                        <select id="challengeType" required>
+                            <option value="">Select type</option>
+                            <option value="steps">🚶 Steps Challenge</option>
+                            <option value="water">💧 Hydration Challenge</option>
+                            <option value="meditation">🧘 Meditation Challenge</option>
+                            <option value="sleep">😴 Sleep Challenge</option>
+                            <option value="exercise">💪 Exercise Challenge</option>
+                            <option value="nutrition">🥗 Nutrition Challenge</option>
+                        </select>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="challengeGoal">Goal:</label>
+                            <input type="number" id="challengeGoal" min="1" placeholder="e.g., 10000" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="challengeTitle">Title (optional):</label>
+                            <input type="text" id="challengeTitle" placeholder="Custom title">
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-plus"></i> Create Challenge
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Active Challenges -->
+        <div class="challenges-section">
+            <h2>Active Challenges</h2>
+            <div id="activeChallenges" class="challenges-grid">
+                <p class="empty-state">No active challenges. Create one to get started!</p>
+            </div>
+        </div>
+
+        <!-- Completed Challenges -->
+        <div class="challenges-section">
+            <h2>Completed Challenges</h2>
+            <div id="completedChallengesList" class="challenges-grid">
+                <p class="empty-state">Complete your first challenge to see it here!</p>
+            </div>
+        </div>
+
+        <!-- Badges Collection -->
+        <div class="badges-section">
+            <div class="card">
+                <h2>Badge Collection</h2>
+                <div id="badgesCollection" class="badges-grid">
+                    <p class="empty-state">Earn badges by completing challenges!</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Leaderboard -->
+        <div class="leaderboard-section">
+            <div class="card">
+                <h2>Leaderboard</h2>
+                <div id="leaderboard" class="leaderboard-list">
+                    <p class="empty-state">Loading leaderboard...</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Confetti Container -->
+    <canvas id="confettiCanvas"></canvas>
+
+    <footer class="footer">
+        <p>&copy; 2025 NeuraCare. AI-powered health for everyone.</p>
+    </footer>
+
+    <script src="js/check-auth.js"></script>
+    <script src="js/challenges.js"></script>
+</body>
+</html>

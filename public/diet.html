@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Diet Planner - NeuraCare</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <i class="fas fa-brain"></i>
+                <span>NeuraCare</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html"><i class="fas fa-home"></i> Dashboard</a></li>
+                <li><a href="symptom-checker.html"><i class="fas fa-stethoscope"></i> Symptoms</a></li>
+                <li><a href="chatbot.html"><i class="fas fa-comments"></i> Chatbot</a></li>
+                <li><a href="prescription.html"><i class="fas fa-prescription"></i> Prescriptions</a></li>
+                <li><a href="diet.html" class="active"><i class="fas fa-utensils"></i> Diet</a></li>
+                <li><a href="food-recognition.html"><i class="fas fa-camera"></i> Food Scan</a></li>
+                <li><a href="challenges.html"><i class="fas fa-trophy"></i> Challenges</a></li>
+            </ul>
+            <button class="nav-toggle">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <div class="page-header">
+            <h1><i class="fas fa-utensils"></i> AI Diet Planner & Calorie Tracker</h1>
+            <p>Get personalized meal plans and track your nutrition</p>
+        </div>
+
+        <!-- Daily Summary -->
+        <div class="nutrition-summary">
+            <div class="summary-card">
+                <h3>Today's Nutrition</h3>
+                <div class="calorie-ring">
+                    <canvas id="calorieChart"></canvas>
+                    <div class="calorie-center">
+                        <span id="caloriesConsumed">0</span>
+                        <small>/ <span id="caloriesTarget">2000</span> kcal</small>
+                    </div>
+                </div>
+            </div>
+            <div class="macros-grid">
+                <div class="macro-card">
+                    <i class="fas fa-drumstick-bite"></i>
+                    <h4>Protein</h4>
+                    <p><span id="proteinConsumed">0</span>g / <span id="proteinTarget">150</span>g</p>
+                    <div class="macro-bar">
+                        <div class="macro-fill protein-fill" id="proteinBar"></div>
+                    </div>
+                </div>
+                <div class="macro-card">
+                    <i class="fas fa-bread-slice"></i>
+                    <h4>Carbs</h4>
+                    <p><span id="carbsConsumed">0</span>g / <span id="carbsTarget">250</span>g</p>
+                    <div class="macro-bar">
+                        <div class="macro-fill carbs-fill" id="carbsBar"></div>
+                    </div>
+                </div>
+                <div class="macro-card">
+                    <i class="fas fa-cheese"></i>
+                    <h4>Fat</h4>
+                    <p><span id="fatConsumed">0</span>g / <span id="fatTarget">65</span>g</p>
+                    <div class="macro-bar">
+                        <div class="macro-fill fat-fill" id="fatBar"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="diet-layout">
+            <!-- Diet Plan Generator -->
+            <div class="diet-planner-section">
+                <div class="card">
+                    <h2>Generate Personalized Diet Plan</h2>
+                    <form id="dietPlanForm">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="age">Age:</label>
+                                <input type="number" id="age" min="1" max="120" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="weight">Weight (kg):</label>
+                                <input type="number" id="weight" min="1" step="0.1" required>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="height">Height (cm):</label>
+                                <input type="number" id="height" min="1" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="gender">Gender:</label>
+                                <select id="gender" required>
+                                    <option value="">Select</option>
+                                    <option value="male">Male</option>
+                                    <option value="female">Female</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="activityLevel">Activity Level:</label>
+                            <select id="activityLevel" required>
+                                <option value="">Select</option>
+                                <option value="sedentary">Sedentary (little or no exercise)</option>
+                                <option value="light">Light (exercise 1-3 days/week)</option>
+                                <option value="moderate">Moderate (exercise 3-5 days/week)</option>
+                                <option value="active">Active (exercise 6-7 days/week)</option>
+                                <option value="veryActive">Very Active (intense exercise daily)</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="goal">Goal:</label>
+                            <select id="goal" required>
+                                <option value="">Select</option>
+                                <option value="lose">Lose Weight</option>
+                                <option value="maintain">Maintain Weight</option>
+                                <option value="gain">Gain Weight</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-magic"></i> Generate Plan
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Generated Plan -->
+                <div class="card" id="generatedPlan" style="display: none;">
+                    <h2>Your Personalized Diet Plan</h2>
+                    <div id="dietPlanResults"></div>
+                </div>
+            </div>
+
+            <!-- Meal Logger -->
+            <div class="meal-logger-section">
+                <div class="card">
+                    <h2>Log Meal</h2>
+                    <form id="mealLogForm">
+                        <div class="form-group">
+                            <label for="mealType">Meal Type:</label>
+                            <select id="mealType" required>
+                                <option value="">Select</option>
+                                <option value="breakfast">Breakfast</option>
+                                <option value="lunch">Lunch</option>
+                                <option value="dinner">Dinner</option>
+                                <option value="snack">Snack</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="foodSearch">Search Food:</label>
+                            <input type="text" id="foodSearch" placeholder="Search for food...">
+                            <div id="foodSearchResults" class="search-results"></div>
+                        </div>
+                        <div id="selectedFoods" class="selected-foods"></div>
+                        <button type="submit" class="btn btn-primary" id="logMealBtn" disabled>
+                            <i class="fas fa-plus"></i> Log Meal
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Today's Meals -->
+                <div class="card">
+                    <h2>Today's Meals</h2>
+                    <div id="todayMeals">
+                        <p class="empty-state">No meals logged yet today</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2025 NeuraCare. AI-powered health for everyone.</p>
+    </footer>
+
+    <script src="js/check-auth.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="js/diet.js"></script>
+</body>
+</html>

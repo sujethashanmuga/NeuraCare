@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Symptom Checker - NeuraCare</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <i class="fas fa-brain"></i>
+                <span>NeuraCare</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html"><i class="fas fa-home"></i> Dashboard</a></li>
+                <li><a href="symptom-checker.html" class="active"><i class="fas fa-stethoscope"></i> Symptoms</a></li>
+                <li><a href="chatbot.html"><i class="fas fa-comments"></i> Chatbot</a></li>
+                <li><a href="prescription.html"><i class="fas fa-prescription"></i> Prescriptions</a></li>
+                <li><a href="diet.html"><i class="fas fa-utensils"></i> Diet</a></li>
+                <li><a href="food-recognition.html"><i class="fas fa-camera"></i> Food Scan</a></li>
+                <li><a href="challenges.html"><i class="fas fa-trophy"></i> Challenges</a></li>
+            </ul>
+            <button class="nav-toggle">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <div class="page-header">
+            <h1><i class="fas fa-stethoscope"></i> AI Symptom Checker</h1>
+            <p>Describe your symptoms and get AI-powered health insights</p>
+        </div>
+
+        <div class="symptom-container">
+            <div class="symptom-input-section">
+                <div class="card">
+                    <h2>Tell us your symptoms</h2>
+                    <form id="symptomForm">
+                        <div class="form-group">
+                            <label>Select your symptoms:</label>
+                            <div class="symptom-tags">
+                                <button type="button" class="symptom-tag" data-symptom="headache">Headache</button>
+                                <button type="button" class="symptom-tag" data-symptom="fever">Fever</button>
+                                <button type="button" class="symptom-tag" data-symptom="cough">Cough</button>
+                                <button type="button" class="symptom-tag" data-symptom="sore throat">Sore Throat</button>
+                                <button type="button" class="symptom-tag" data-symptom="fatigue">Fatigue</button>
+                                <button type="button" class="symptom-tag" data-symptom="nausea">Nausea</button>
+                                <button type="button" class="symptom-tag" data-symptom="body aches">Body Aches</button>
+                                <button type="button" class="symptom-tag" data-symptom="chest pain">Chest Pain</button>
+                                <button type="button" class="symptom-tag" data-symptom="shortness of breath">Shortness of Breath</button>
+                                <button type="button" class="symptom-tag" data-symptom="dizziness">Dizziness</button>
+                                <button type="button" class="symptom-tag" data-symptom="stomach pain">Stomach Pain</button>
+                                <button type="button" class="symptom-tag" data-symptom="runny nose">Runny Nose</button>
+                            </div>
+                            <div class="selected-symptoms" id="selectedSymptoms"></div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="age">Age:</label>
+                                <input type="number" id="age" min="1" max="120" placeholder="Enter your age">
+                            </div>
+                            <div class="form-group">
+                                <label for="gender">Gender:</label>
+                                <select id="gender">
+                                    <option value="">Select</option>
+                                    <option value="male">Male</option>
+                                    <option value="female">Female</option>
+                                    <option value="other">Other</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="duration">How long have you had these symptoms?</label>
+                            <select id="duration">
+                                <option value="">Select duration</option>
+                                <option value="less than 24 hours">Less than 24 hours</option>
+                                <option value="1-3 days">1-3 days</option>
+                                <option value="4-7 days">4-7 days</option>
+                                <option value="more than a week">More than a week</option>
+                            </select>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-search"></i> Analyze Symptoms
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="symptom-results-section" id="resultsSection" style="display: none;">
+                <div class="card">
+                    <h2>Analysis Results</h2>
+                    <div id="analysisResults"></div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2025 NeuraCare. AI-powered health for everyone.</p>
+    </footer>
+
+    <script src="js/check-auth.js"></script>
+    <script src="js/symptom-checker.js"></script>
+</body>
+</html>

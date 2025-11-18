@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mental Health Chatbot - NeuraCare</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <i class="fas fa-brain"></i>
+                <span>NeuraCare</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html"><i class="fas fa-home"></i> Dashboard</a></li>
+                <li><a href="symptom-checker.html"><i class="fas fa-stethoscope"></i> Symptoms</a></li>
+                <li><a href="chatbot.html" class="active"><i class="fas fa-comments"></i> Chatbot</a></li>
+                <li><a href="prescription.html"><i class="fas fa-prescription"></i> Prescriptions</a></li>
+                <li><a href="diet.html"><i class="fas fa-utensils"></i> Diet</a></li>
+                <li><a href="food-recognition.html"><i class="fas fa-camera"></i> Food Scan</a></li>
+                <li><a href="challenges.html"><i class="fas fa-trophy"></i> Challenges</a></li>
+            </ul>
+            <button class="nav-toggle">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <div class="page-header">
+            <h1><i class="fas fa-comments"></i> Mental Health Companion</h1>
+            <p>Talk to our AI companion about your feelings and mental wellbeing</p>
+        </div>
+
+        <div class="chatbot-layout">
+            <!-- Mood Tracker Sidebar -->
+            <div class="mood-sidebar">
+                <div class="card">
+                    <h3>How are you feeling?</h3>
+                    <div class="mood-selector">
+                        <button class="mood-btn" data-mood="happy">😊 Happy</button>
+                        <button class="mood-btn" data-mood="sad">😢 Sad</button>
+                        <button class="mood-btn" data-mood="anxious">😰 Anxious</button>
+                        <button class="mood-btn" data-mood="stressed">😫 Stressed</button>
+                        <button class="mood-btn" data-mood="calm">😌 Calm</button>
+                        <button class="mood-btn" data-mood="excited">🤩 Excited</button>
+                        <button class="mood-btn" data-mood="tired">😴 Tired</button>
+                        <button class="mood-btn" data-mood="angry">😠 Angry</button>
+                    </div>
+                    <div id="moodIntensity" style="display: none;">
+                        <label>Intensity (1-10):</label>
+                        <input type="range" id="intensitySlider" min="1" max="10" value="5">
+                        <span id="intensityValue">5</span>
+                        <button id="saveMood" class="btn btn-primary btn-sm">Save Mood</button>
+                    </div>
+                </div>
+                <div class="card mood-chart-card" style="padding: 1rem;">
+                    <h3 style="margin-bottom: 1rem;">Mood History</h3>
+                    <div style="width: 100%; max-width: 350px; margin: 0 auto;">
+                        <canvas id="moodChart" style="background: #fff; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.04);"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Chat Interface -->
+            <div class="chat-container">
+                <div class="chat-messages" id="chatMessages">
+                    <div class="message bot-message">
+                        <div class="message-avatar">
+                            <i class="fas fa-robot"></i>
+                        </div>
+                        <div class="message-content">
+                            <p>Hello! I'm your NeuraCare mental health companion. I'm here to listen and support you. How are you feeling today?</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="chat-input-container">
+                    <form id="chatForm">
+                        <input type="text" id="chatInput" placeholder="Type your message..." autocomplete="off">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </form>
+                    <div class="quick-replies" id="quickReplies"></div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2025 NeuraCare. AI-powered health for everyone.</p>
+    </footer>
+
+    <script src="js/check-auth.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="js/chatbot.js"></script>
+</body>
+</html>

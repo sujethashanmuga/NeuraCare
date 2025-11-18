@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Food Recognition - NeuraCare</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <i class="fas fa-brain"></i>
+                <span>NeuraCare</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html"><i class="fas fa-home"></i> Dashboard</a></li>
+                <li><a href="symptom-checker.html"><i class="fas fa-stethoscope"></i> Symptoms</a></li>
+                <li><a href="chatbot.html"><i class="fas fa-comments"></i> Chatbot</a></li>
+                <li><a href="prescription.html"><i class="fas fa-prescription"></i> Prescriptions</a></li>
+                <li><a href="diet.html"><i class="fas fa-utensils"></i> Diet</a></li>
+                <li><a href="food-recognition.html" class="active"><i class="fas fa-camera"></i> Food Scan</a></li>
+                <li><a href="challenges.html"><i class="fas fa-trophy"></i> Challenges</a></li>
+            </ul>
+            <button class="nav-toggle">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <div class="page-header">
+            <h1><i class="fas fa-camera"></i> AI Food Recognition & Nutrient Estimator</h1>
+            <p>Snap a photo of your food and get instant nutrition information</p>
+        </div>
+
+        <div class="food-recognition-layout">
+            <!-- Camera/Upload Section -->
+            <div class="camera-section">
+                <div class="card">
+                    <h2>Capture or Upload Food Image</h2>
+                    <div class="camera-container">
+                        <div class="upload-area" id="foodUploadArea">
+                            <i class="fas fa-camera"></i>
+                            <p>Take a photo or upload an image</p>
+                            <div class="camera-buttons">
+                                <button type="button" id="captureBtn" class="btn btn-primary">
+                                    <i class="fas fa-camera"></i> Take Photo
+                                </button>
+                                <button type="button" id="uploadBtn" class="btn btn-secondary">
+                                    <i class="fas fa-upload"></i> Upload Image
+                                </button>
+                            </div>
+                            <input type="file" id="foodImageFile" accept="image/*" hidden>
+                        </div>
+                        <div id="foodImagePreview" style="display: none;">
+                            <img id="foodPreviewImage" alt="Food preview">
+                            <div class="image-actions">
+                                <button type="button" id="analyzeFoodBtn" class="btn btn-primary">
+                                    <i class="fas fa-search"></i> Analyze Food
+                                </button>
+                                <button type="button" id="removeFoodImage" class="btn btn-secondary">
+                                    <i class="fas fa-times"></i> Remove
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recognition Results -->
+                <div class="card" id="recognitionResults" style="display: none;">
+                    <h2>Recognition Results</h2>
+                    <div id="foodResults"></div>
+                </div>
+            </div>
+
+            <!-- Nutrition Details -->
+            <div class="nutrition-details-section">
+                <div class="card" id="nutritionCard" style="display: none;">
+                    <h2>Nutritional Information</h2>
+                    <div id="nutritionDetails"></div>
+                </div>
+
+                <!-- Alternative Suggestions -->
+                <div class="card" id="alternativesCard" style="display: none;">
+                    <h2>Alternative Matches</h2>
+                    <div id="alternativesList"></div>
+                </div>
+
+                <!-- Health Recommendations -->
+                <div class="card" id="recommendationsCard" style="display: none;">
+                    <h2>Health Recommendations</h2>
+                    <div id="recommendationsList"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quick Estimate Section -->
+        <div class="quick-estimate-section">
+            <div class="card">
+                <h2>Quick Nutrition Estimate</h2>
+                <p>Don't have a photo? Describe your food and get an estimate</p>
+                <form id="quickEstimateForm">
+                    <div class="form-group">
+                        <label for="foodDescription">Food Description:</label>
+                        <input type="text" id="foodDescription" placeholder="e.g., Grilled chicken salad" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="foodQuantity">Quantity:</label>
+                        <input type="text" id="foodQuantity" placeholder="e.g., 1 plate, 200g" value="100g">
+                    </div>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-calculator"></i> Estimate Nutrition
+                    </button>
+                </form>
+                <div id="estimateResults" style="display: none;"></div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2025 NeuraCare. AI-powered health for everyone.</p>
+    </footer>
+
+    <script src="js/check-auth.js"></script>
+    <script src="js/food-recognition.js"></script>
+</body>
+</html>

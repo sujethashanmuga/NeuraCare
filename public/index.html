@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NeuraCare - AI-Powered Health & Wellness</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <i class="fas fa-brain"></i>
+                <span>NeuraCare</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="active"><i class="fas fa-home"></i> Dashboard</a></li>
+                <li><a href="symptom-checker.html"><i class="fas fa-stethoscope"></i> Symptoms</a></li>
+                <li><a href="chatbot.html"><i class="fas fa-comments"></i> Chatbot</a></li>
+                <li><a href="prescription.html"><i class="fas fa-prescription"></i> Prescriptions</a></li>
+                <li><a href="diet.html"><i class="fas fa-utensils"></i> Diet</a></li>
+                <li><a href="food-recognition.html"><i class="fas fa-camera"></i> Food Scan</a></li>
+                <li><a href="challenges.html"><i class="fas fa-trophy"></i> Challenges</a></li>
+                <li><a href="#" onclick="logout()" style="color: #ef4444;"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+            </ul>
+            <button class="nav-toggle">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="hero-content">
+                <h1>Welcome to NeuraCare</h1>
+                <p>Your AI-powered health companion for a better, healthier life</p>
+                <div class="hero-stats">
+                    <div class="stat-card">
+                        <i class="fas fa-heartbeat"></i>
+                        <h3 id="todaySteps">0</h3>
+                        <p>Steps Today</p>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-fire"></i>
+                        <h3 id="todayCalories">0</h3>
+                        <p>Calories</p>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-tint"></i>
+                        <h3 id="todayWater">0</h3>
+                        <p>Glasses of Water</p>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-moon"></i>
+                        <h3 id="todaySleep">0</h3>
+                        <p>Hours Sleep</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Quick Actions -->
+        <section class="quick-actions">
+            <h2>Quick Actions</h2>
+            <div class="action-grid">
+                <a href="symptom-checker.html" class="action-card">
+                    <i class="fas fa-stethoscope"></i>
+                    <h3>Check Symptoms</h3>
+                    <p>AI-powered symptom analysis</p>
+                </a>
+                <a href="chatbot.html" class="action-card">
+                    <i class="fas fa-comments"></i>
+                    <h3>Mental Health Chat</h3>
+                    <p>Talk to our AI companion</p>
+                </a>
+                <a href="prescription.html" class="action-card">
+                    <i class="fas fa-prescription"></i>
+                    <h3>Scan Prescription</h3>
+                    <p>Upload and digitize prescriptions</p>
+                </a>
+                <a href="diet.html" class="action-card">
+                    <i class="fas fa-utensils"></i>
+                    <h3>Diet Planner</h3>
+                    <p>Get personalized meal plans</p>
+                </a>
+                <a href="food-recognition.html" class="action-card">
+                    <i class="fas fa-camera"></i>
+                    <h3>Food Recognition</h3>
+                    <p>Scan food for nutrition info</p>
+                </a>
+                <a href="challenges.html" class="action-card">
+                    <i class="fas fa-trophy"></i>
+                    <h3>Health Challenges</h3>
+                    <p>Gamify your wellness journey</p>
+                </a>
+            </div>
+        </section>
+
+        <!-- Weekly Progress -->
+        <section class="progress-section">
+            <h2>Weekly Progress</h2>
+            <div class="progress-grid">
+                <div class="progress-card">
+                    <div class="progress-header">
+                        <h3>Steps</h3>
+                        <span class="progress-percentage" id="stepsPercentage">0%</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="stepsProgress"></div>
+                    </div>
+                    <p><span id="stepsCompleted">0</span> / <span id="stepsGoal">70,000</span> steps</p>
+                </div>
+                <div class="progress-card">
+                    <div class="progress-header">
+                        <h3>Calories</h3>
+                        <span class="progress-percentage" id="caloriesPercentage">0%</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="caloriesProgress"></div>
+                    </div>
+                    <p><span id="caloriesCompleted">0</span> / <span id="caloriesGoal">14,000</span> kcal</p>
+                </div>
+                <div class="progress-card">
+                    <div class="progress-header">
+                        <h3>Workouts</h3>
+                        <span class="progress-percentage" id="workoutsPercentage">0%</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="workoutsProgress"></div>
+                    </div>
+                    <p><span id="workoutsCompleted">0</span> / <span id="workoutsGoal">5</span> sessions</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Recent Activity & Reminders -->
+        <section class="dashboard-bottom">
+            <div class="activity-section">
+                <h2>Recent Activity</h2>
+                <div class="activity-list" id="activityList">
+                    <!-- Activities will be loaded here -->
+                </div>
+            </div>
+            <div class="reminders-section">
+                <h2>Upcoming Reminders</h2>
+                <div class="reminders-list" id="remindersList">
+                    <!-- Reminders will be loaded here -->
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>&copy; 2025 NeuraCare. AI-powered health for everyone.</p>
+    </footer>
+
+    <script src="js/check-auth.js"></script>
+    <script src="js/dashboard.js"></script>
+</body>
+</html>
