@@ -144,6 +144,7 @@ if (registerForm) {
         const confirmPassword = document.getElementById('confirmPassword').value;
         const age = document.getElementById('age').value;
         const gender = document.getElementById('gender').value;
+        const country = document.getElementById('country').value;
         const terms = document.getElementById('terms').checked;
         const newsletter = document.getElementById('newsletter').checked;
         
@@ -160,6 +161,11 @@ if (registerForm) {
         
         if (!terms) {
             showNotification('Please accept the Terms of Service!', 'error');
+            return;
+        }
+        
+        if (!country) {
+            showNotification('Please select your country!', 'error');
             return;
         }
         
@@ -180,6 +186,7 @@ if (registerForm) {
                 email,
                 age,
                 gender,
+                country,
                 newsletter,
                 loggedIn: true,
                 registeredAt: new Date().toISOString()

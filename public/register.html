@@ -150,6 +150,35 @@
                     </div>
 
                     <div class="form-group">
+                        <label for="country">
+                            <i class="fas fa-globe"></i> Country
+                        </label>
+                        <select id="country" required>
+                            <option value="">Select your country</option>
+                            <option value="US">United States ($)</option>
+                            <option value="IN">India (₹)</option>
+                            <option value="GB">United Kingdom (£)</option>
+                            <option value="CA">Canada ($)</option>
+                            <option value="AU">Australia ($)</option>
+                            <option value="DE">Germany (€)</option>
+                            <option value="FR">France (€)</option>
+                            <option value="IT">Italy (€)</option>
+                            <option value="ES">Spain (€)</option>
+                            <option value="JP">Japan (¥)</option>
+                            <option value="CN">China (¥)</option>
+                            <option value="BR">Brazil (R$)</option>
+                            <option value="MX">Mexico ($)</option>
+                            <option value="SG">Singapore ($)</option>
+                            <option value="AE">United Emirates (AED)</option>
+                            <option value="SA">Saudi Arabia (SAR)</option>
+                            <option value="ZA">South Africa (R)</option>
+                            <option value="KR">South Korea (₩)</option>
+                            <option value="RU">Russia (₽)</option>
+                            <option value="OTHER">Other</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
                         <label class="checkbox-label">
                             <input type="checkbox" id="terms" required>
                             <span>I agree to the <a href="#" target="_blank">Terms of Service</a> and <a href="#" target="_blank">Privacy Policy</a></span>
@@ -228,6 +257,8 @@
         <p>&copy; 2025 NeuraCare. AI-powered health for everyone.</p>
     </footer>
 
+    <script src="js/country-config.js"></script>
+    <script src="js/global-utils.js"></script>
     <script src="js/auth.js"></script>
 </body>
 </html>

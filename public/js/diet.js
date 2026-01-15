@@ -3,6 +3,47 @@ const API_URL = 'http://localhost:3000/api';
 
 let calorieChart = null;
 let selectedFoods = [];
+let userCountry = 'US'; // Default country
+
+// Get user country from stored data
+function getUserCountry() {
+    const userData = localStorage.getItem('neuracare_user') || sessionStorage.getItem('neuracare_user');
+    if (userData) {
+        const user = JSON.parse(userData);
+        userCountry = user.country || 'US';
+    }
+    return userCountry;
+}
+
+// Update form units based on country
+function updateDietFormUnits() {
+    const country = getUserCountry();
+    const units = getUnitsConfig(country);
+    
+    // Update weight label and placeholder
+    const weightLabel = document.querySelector('label[for="weight"]');
+    const weightInput = document.getElementById('weight');
+    
+    if (weightLabel && units.weight === 'lb') {
+        weightLabel.innerHTML = weightLabel.innerHTML.replace('(kg)', `(${units.weight})`);
+        if (weightInput) {
+            weightInput.placeholder = `Weight in ${units.weight}`;
+            weightInput.setAttribute('data-unit', units.weight);
+        }
+    }
+    
+    // Update height label and placeholder
+    const heightLabel = document.querySelector('label[for="height"]');
+    const heightInput = document.getElementById('height');
+    
+    if (heightLabel && units.height === 'ft') {
+        heightLabel.innerHTML = heightLabel.innerHTML.replace('(cm)', `(${units.height})`);
+        if (heightInput) {
+            heightInput.placeholder = `Height in ${units.height}`;
+            heightInput.setAttribute('data-unit', units.height);
+        }
+    }
+}
 
 // Mobile menu toggle
 document.querySelector('.nav-toggle')?.addEventListener('click', () => {
@@ -13,13 +54,33 @@ document.querySelector('.nav-toggle')?.addEventListener('click', () => {
 document.getElementById('dietPlanForm').addEventListener('submit', async (e) => {
     e.preventDefault();
     
+    userCountry = getUserCountry();
+    const countryConfig = getCountryConfig(userCountry);
+    const units = getUnitsConfig(userCountry);
+    
+    // Get form values and convert to metric if needed
+    let weight = parseFloat(document.getElementById('weight').value);
+    let height = parseInt(document.getElementById('height').value);
+    
+    // Convert to metric units for calculations
+    if (units.weight === 'lb') {
+        weight = convertWeight(weight, 'lb', 'kg');
+    }
+    if (units.height === 'ft') {
+        height = convertHeight(height, 'ft', 'cm');
+    }
+    
     const formData = {
         age: parseInt(document.getElementById('age').value),
-        weight: parseFloat(document.getElementById('weight').value),
-        height: parseInt(document.getElementById('height').value),
+        weight: weight, // Now in kg
+        height: height, // Now in cm
         gender: document.getElementById('gender').value,
         activityLevel: document.getElementById('activityLevel').value,
-        goal: document.getElementById('goal').value
+        goal: document.getElementById('goal').value,
+        country: userCountry,
+        localFoods: getLocalFoods(userCountry),
+        popularDishes: getPopularDishes(userCountry),
+        originalUnits: units // Store original units for display
     };
     
     try {
@@ -35,13 +96,15 @@ document.getElementById('dietPlanForm').addEventListener('submit', async (e) => 
         displayDietPlan(data);
     } catch (error) {
         console.error('Error generating diet plan:', error);
-        alert('Failed to generate diet plan. Please try again.');
+        // Fallback to client-side generation with country-specific foods
+        generateLocalDietPlan(formData);
     }
 });
 
 function displayDietPlan(plan) {
     const planDiv = document.getElementById('generatedPlan');
     const resultsDiv = document.getElementById('dietPlanResults');
+    const countryConfig = getCountryConfig(userCountry);
     
     let html = `
         <div class="fade-in">
@@ -64,6 +127,9 @@ function displayDietPlan(plan) {
                         <p style="font-size: 2rem; font-weight: bold; margin: 0;">${plan.macros.fat}</p>
                         <p style="opacity: 0.9; margin: 0;">Fat</p>
                     </div>
+                </div>
+                <div style="margin-top: 1rem; font-size: 0.9rem; opacity: 0.9;">
+                    <i class="fas fa-globe"></i> Localized for ${countryConfig.name}
                 </div>
             </div>
             
@@ -106,6 +172,93 @@ function displayDietPlan(plan) {
     document.getElementById('fatTarget').textContent = plan.macros.fat.replace('g', '');
 }
 
+// Fallback client-side diet plan generation with country-specific foods
+function generateLocalDietPlan(formData) {
+    const countryConfig = getCountryConfig(formData.country);
+    const localFoods = formData.localFoods;
+    const popularDishes = formData.popularDishes;
+    
+    // Calculate BMR and TDEE (simplified)
+    let bmr;
+    if (formData.gender === 'male') {
+        bmr = 88.362 + (13.397 * formData.weight) + (4.799 * formData.height) - (5.677 * formData.age);
+    } else {
+        bmr = 447.593 + (9.247 * formData.weight) + (3.098 * formData.height) - (4.330 * formData.age);
+    }
+    
+    // Activity multipliers
+    const activityMultipliers = {
+        sedentary: 1.2,
+        light: 1.375,
+        moderate: 1.55,
+        active: 1.725,
+        veryActive: 1.9
+    };
+    
+    let tdee = bmr * activityMultipliers[formData.activityLevel];
+    
+    // Adjust for goals
+    if (formData.goal === 'lose') {
+        tdee -= 500; // 500 calorie deficit
+    } else if (formData.goal === 'gain') {
+        tdee += 500; // 500 calorie surplus
+    }
+    
+    // Calculate macros
+    const protein = Math.round((formData.weight * 2.2)); // 2.2g per kg
+    const fat = Math.round((tdee * 0.25) / 9); // 25% of calories from fat
+    const carbs = Math.round((tdee - (protein * 4) - (fat * 9)) / 4); // Remaining calories from carbs
+    
+    // Generate meal plan with local foods
+    const mealPlan = {
+        breakfast: [
+            { name: localFoods[Math.floor(Math.random() * 5)] + ' with ' + localFoods[Math.floor(Math.random() * 5) + 15], calories: Math.round(tdee * 0.25) },
+            { name: localFoods[Math.floor(Math.random() * 5) + 10], calories: Math.round(tdee * 0.1) }
+        ],
+        lunch: [
+            { name: popularDishes[Math.floor(Math.random() * popularDishes.length)], calories: Math.round(tdee * 0.35) },
+            { name: localFoods[Math.floor(Math.random() * 5) + 20], calories: Math.round(tdee * 0.1) }
+        ],
+        dinner: [
+            { name: popularDishes[Math.floor(Math.random() * popularDishes.length)], calories: Math.round(tdee * 0.3) },
+            { name: localFoods[Math.floor(Math.random() * 5) + 25], calories: Math.round(tdee * 0.05) }
+        ],
+        snack: [
+            { name: localFoods[Math.floor(Math.random() * 10)], calories: Math.round(tdee * 0.1) }
+        ]
+    };
+    
+    // Generate recommendations
+    const recommendations = [
+        `Include local ${countryConfig.name} superfoods in your diet`,
+        `Try traditional ${countryConfig.name} dishes for variety`,
+        `Seasonal eating: Choose locally available produce`,
+        `Stay hydrated with ${Math.round(formData.weight * 35)}ml water daily`
+    ];
+    
+    // Generate tips
+    const tips = [
+        `Shop at local markets for fresh ${countryConfig.name} produce`,
+        `Try meal prepping with local ingredients`,
+        `Experiment with traditional ${countryConfig.name} cooking methods`,
+        `Balance modern nutrition with local food traditions`
+    ];
+    
+    const plan = {
+        targetCalories: Math.round(tdee),
+        macros: {
+            protein: protein + 'g',
+            carbs: carbs + 'g',
+            fat: fat + 'g'
+        },
+        mealPlan,
+        recommendations,
+        tips
+    };
+    
+    displayDietPlan(plan);
+}
+
 // Food search
 let searchTimeout;
 document.getElementById('foodSearch')?.addEventListener('input', (e) => {
@@ -122,13 +275,27 @@ document.getElementById('foodSearch')?.addEventListener('input', (e) => {
 
 async function searchFood(query) {
     try {
-        const response = await fetch(`${API_URL}/diet/search?query=${encodeURIComponent(query)}`);
+        // Try API first
+        const response = await fetch(`${API_URL}/diet/search?query=${encodeURIComponent(query)}&country=${userCountry}`);
         const results = await response.json();
         
         const resultsDiv = document.getElementById('foodSearchResults');
         
         if (results.length === 0) {
-            resultsDiv.innerHTML = '<div class="search-result-item">No results found</div>';
+            // Fallback to local food database
+            const localResults = searchLocalFoods(query);
+            if (localResults.length > 0) {
+                resultsDiv.innerHTML = localResults.map(food => `
+                    <div class="search-result-item" onclick='addFood(${JSON.stringify(food)})'>
+                        <strong>${food.name}</strong>
+                        <div style="font-size: 0.9rem; color: var(--text-secondary);">
+                            ${food.calories} kcal | P: ${food.protein}g | C: ${food.carbs}g | F: ${food.fat}g
+                        </div>
+                    </div>
+                `).join('');
+            } else {
+                resultsDiv.innerHTML = '<div class="search-result-item">No results found</div>';
+            }
             return;
         }
         
@@ -142,7 +309,74 @@ async function searchFood(query) {
         `).join('');
     } catch (error) {
         console.error('Error searching food:', error);
+        // Fallback to local food database
+        const localResults = searchLocalFoods(query);
+        const resultsDiv = document.getElementById('foodSearchResults');
+        
+        if (localResults.length > 0) {
+            resultsDiv.innerHTML = localResults.map(food => `
+                <div class="search-result-item" onclick='addFood(${JSON.stringify(food)})'>
+                    <strong>${food.name}</strong>
+                    <div style="font-size: 0.9rem; color: var(--text-secondary);">
+                        ${food.calories} kcal | P: ${food.protein}g | C: ${food.carbs}g | F: ${food.fat}g
+                    </div>
+                </div>
+            `).join('');
+        } else {
+            resultsDiv.innerHTML = '<div class="search-result-item">No results found</div>';
+        }
     }
+}
+
+// Local food database search
+function searchLocalFoods(query) {
+    const countryConfig = getCountryConfig(userCountry);
+    const localFoods = countryConfig.localFoods;
+    
+    // Simple food nutrition database (simplified)
+    const nutritionDB = {
+        'Apple': { calories: 52, protein: 0.3, carbs: 14, fat: 0.2 },
+        'Banana': { calories: 89, protein: 1.1, carbs: 23, fat: 0.3 },
+        'Orange': { calories: 47, protein: 0.9, carbs: 12, fat: 0.1 },
+        'Strawberry': { calories: 32, protein: 0.7, carbs: 8, fat: 0.3 },
+        'Chicken Breast': { calories: 165, protein: 31, carbs: 0, fat: 3.6 },
+        'Ground Beef': { calories: 250, protein: 26, carbs: 0, fat: 15 },
+        'Salmon': { calories: 208, protein: 20, carbs: 0, fat: 13 },
+        'Tuna': { calories: 144, protein: 30, carbs: 0, fat: 1 },
+        'Broccoli': { calories: 34, protein: 2.8, carbs: 7, fat: 0.4 },
+        'Spinach': { calories: 23, protein: 2.9, carbs: 3.6, fat: 0.4 },
+        'Potato': { calories: 77, protein: 2, carbs: 17, fat: 0.1 },
+        'Rice': { calories: 130, protein: 2.7, carbs: 28, fat: 0.3 },
+        'Pasta': { calories: 131, protein: 5, carbs: 25, fat: 1.1 },
+        'Bread': { calories: 265, protein: 9, carbs: 49, fat: 3.2 },
+        'Milk': { calories: 42, protein: 3.4, carbs: 5, fat: 1 },
+        'Cheese': { calories: 113, protein: 7, carbs: 1, fat: 9 },
+        'Yogurt': { calories: 59, protein: 10, carbs: 3.6, fat: 0.4 },
+        'Eggs': { calories: 155, protein: 13, carbs: 1.1, fat: 11 },
+        'Almonds': { calories: 579, protein: 21, carbs: 22, fat: 50 },
+        'Avocado': { calories: 160, protein: 2, carbs: 9, fat: 15 },
+        'Lentils': { calories: 116, protein: 9, carbs: 20, fat: 0.4 },
+        'Chickpeas': { calories: 164, protein: 8.9, carbs: 27, fat: 2.6 },
+        'Tofu': { calories: 76, protein: 8, carbs: 1.9, fat: 4.8 }
+    };
+    
+    const results = [];
+    const lowerQuery = query.toLowerCase();
+    
+    localFoods.forEach(food => {
+        if (food.toLowerCase().includes(lowerQuery) && nutritionDB[food]) {
+            const nutrition = nutritionDB[food];
+            results.push({
+                name: food,
+                calories: nutrition.calories,
+                protein: nutrition.protein,
+                carbs: nutrition.carbs,
+                fat: nutrition.fat
+            });
+        }
+    });
+    
+    return results.slice(0, 5); // Limit to 5 results
 }
 
 function addFood(food) {
@@ -322,5 +556,7 @@ function displayTodaysMeals(entries) {
 
 // Initialize
 document.addEventListener('DOMContentLoaded', () => {
+    getUserCountry(); // Load user country
+    updateDietFormUnits(); // Update form labels with country-specific units
     loadTodaysSummary();
 });

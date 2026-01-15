@@ -31,6 +31,7 @@ app.use('/api/diet', require('./routes/diet'));
 app.use('/api/food', require('./routes/food'));
 app.use('/api/challenges', require('./routes/challenges'));
 app.use('/api/user', require('./routes/user'));
+app.use('/api/risk-assessment', require('./routes/risk-assessment'));
 
 // Serve frontend
 app.get('/', (req, res) => {

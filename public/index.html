@@ -63,6 +63,84 @@
             </div>
         </section>
 
+        <!-- Risk Assessment Section -->
+        <section class="risk-assessment-section">
+            <div class="risk-header">
+                <h2><i class="fas fa-heart-pulse"></i> Patient Risk Monitoring</h2>
+                <div class="risk-actions">
+                    <button onclick="riskAssessment.calculateRiskAssessment()" class="btn btn-primary">
+                        <i class="fas fa-sync-alt"></i> Update Assessment
+                    </button>
+                    <button onclick="riskAssessment.showRiskDetails()" class="btn btn-secondary">
+                        <i class="fas fa-chart-line"></i> Detailed Analysis
+                    </button>
+                </div>
+            </div>
+            
+            <div class="risk-dashboard">
+                <!-- Risk Score Card -->
+                <div class="risk-score-card" id="riskScoreCard">
+                    <div class="loading-placeholder">
+                        <i class="fas fa-spinner fa-spin"></i>
+                        <p>Loading risk assessment...</p>
+                    </div>
+                </div>
+
+                <!-- Risk Factors and Alerts Grid -->
+                <div class="risk-grid">
+                    <!-- Risk Factors -->
+                    <div class="risk-factors-panel">
+                        <h3><i class="fas fa-chart-pie"></i> Risk Factors Analysis</h3>
+                        <div id="riskFactorsContainer">
+                            <div class="loading-placeholder">
+                                <i class="fas fa-spinner fa-spin"></i>
+                                <p>Analyzing risk factors...</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Active Alerts -->
+                    <div class="risk-alerts-panel">
+                        <h3><i class="fas fa-bell"></i> Active Alerts</h3>
+                        <div id="alertsContainer">
+                            <div class="loading-placeholder">
+                                <i class="fas fa-spinner fa-spin"></i>
+                                <p>Checking for alerts...</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recommendations and Trends -->
+                <div class="risk-insights">
+                    <!-- Recommendations -->
+                    <div class="recommendations-panel">
+                        <h3><i class="fas fa-lightbulb"></i> AI Recommendations</h3>
+                        <div id="recommendationsContainer">
+                            <div class="loading-placeholder">
+                                <i class="fas fa-spinner fa-spin"></i>
+                                <p>Generating recommendations...</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Health Trends -->
+                    <div class="trends-panel">
+                        <h3><i class="fas fa-chart-area"></i> Health Trends</h3>
+                        <div class="trends-chart-container">
+                            <canvas id="riskTrendChart" width="400" height="200"></canvas>
+                        </div>
+                        <div id="trendsContainer">
+                            <div class="loading-placeholder">
+                                <i class="fas fa-spinner fa-spin"></i>
+                                <p>Analyzing trends...</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
         <!-- Quick Actions -->
         <section class="quick-actions">
             <h2>Quick Actions</h2>
@@ -160,6 +238,10 @@
     </footer>
 
     <script src="js/check-auth.js"></script>
+    <script src="js/country-config.js"></script>
+    <script src="js/global-utils.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="js/risk-assessment.js"></script>
     <script src="js/dashboard.js"></script>
 </body>
 </html>
